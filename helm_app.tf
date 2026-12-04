@@ -19,6 +19,12 @@ locals {
   image_tag_values = length(var.image_tags) > 0 ? [
     jsonencode({ for name, tag in var.image_tags : name => { image = { tag = tag } } })
   ] : []
+
+  # The frontend offers VPN access only when sandbox-service gets the NetBird config;
+  # otherwise left to the value files.
+  sandbox_vpn_values = var.netbird_client_management_url != "" ? [
+    jsonencode({ frontend = { sandboxAccess = { vpn = true } } })
+  ] : []
 }
 
 resource "helm_release" "certs" {
@@ -209,7 +215,7 @@ resource "helm_release" "head" {
         }
       }
     )
-  ], local.image_tag_values)
+  ], local.sandbox_vpn_values, local.image_tag_values)
   create_namespace = true
   atomic           = true
   timeout          = var.deploy_head_timeout

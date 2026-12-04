@@ -96,7 +96,7 @@ variable "certs_version" {
 variable "head_version" {
   type        = string
   description = "Version of head helm package (5.0.0 or newer; older charts ship a Keycloak CR that cannot start on Keycloak 26)"
-  default     = "5.1.2"
+  default     = "6.0.0"
 
   validation {
     condition     = try(tonumber(regex("^v?([0-9]+)\\.", var.head_version)[0]), 0) >= 5
@@ -213,7 +213,7 @@ variable "self_signed" {
 
 variable "netbird_client_management_url" {
   type        = string
-  description = "Public URL of the NetBird management server baked into sandbox VMs. Empty disables the sandbox NetBird integration."
+  description = "Public URL of the NetBird management server baked into sandbox VMs. Empty disables the sandbox NetBird integration; set, it also turns on VPN access in the frontend."
   default     = ""
 }
 
