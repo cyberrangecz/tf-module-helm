@@ -27,6 +27,18 @@ variable "aws_config" {
   }
 }
 
+variable "cert_manager_version" {
+  type        = string
+  description = "Version of the cert-manager helm chart (v1.22 needs Kubernetes 1.34 or newer). Upgrade an existing install one minor version at a time, on the latest patch of each"
+  default     = "v1.22.0"
+}
+
+variable "cnpg_version" {
+  type        = string
+  description = "Version of the CloudNativePG operator helm chart (0.30.0 ships operator 1.31, supported on Kubernetes 1.35 to 1.37). Every operator upgrade restarts the Postgres cluster"
+  default     = "0.30.0"
+}
+
 variable "cors_whitelist" {
   type        = list(string)
   description = "A list of origins that are authorized to make cross-site HTTP requests"
@@ -134,13 +146,13 @@ variable "postgres_version" {
 variable "keycloak_operator_version" {
   type        = string
   description = "Version of the official (experimental) Keycloak operator helm chart; also sets the Keycloak server version"
-  default     = "26.8.0"
+  default     = "26.8.4"
 }
 
 variable "keycloak_resource_operator_version" {
   type        = string
   description = "Version of the Hostzero Keycloak operator helm chart (manages realms/clients/users)"
-  default     = "0.13.1"
+  default     = "0.16.0"
 }
 
 variable "openstack_config" {
@@ -205,10 +217,22 @@ variable "proxy_user" {
   default     = "ubuntu"
 }
 
+variable "reloader_version" {
+  type        = string
+  description = "Version of the Stakater Reloader helm chart"
+  default     = "2.2.21"
+}
+
 variable "self_signed" {
   type        = bool
   description = "Use selfsigned certificates instead of Let's Encrypt for fqdn"
   default     = false
+}
+
+variable "longhorn_version" {
+  type        = string
+  description = "Version of the Longhorn helm chart. Longhorn upgrades one minor version at a time: an existing install must step through each minor before reaching this one"
+  default     = "1.13.1"
 }
 
 variable "netbird_client_management_url" {

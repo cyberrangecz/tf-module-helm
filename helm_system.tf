@@ -3,14 +3,20 @@ resource "helm_release" "cert_manager" {
   namespace        = "cert-manager"
   repository       = "https://charts.jetstack.io"
   chart            = "cert-manager"
-  version          = "v1.16.2"
+  version          = var.cert_manager_version
   create_namespace = true
   wait             = true
 
-  set = [{
-    name  = "installCRDs"
-    value = "true"
-  }]
+  set = [
+    {
+      name  = "crds.enabled"
+      value = "true"
+    },
+    {
+      name  = "crds.keep"
+      value = "true"
+    }
+  ]
 }
 
 resource "helm_release" "reloader" {
@@ -18,7 +24,7 @@ resource "helm_release" "reloader" {
   namespace        = "reloader"
   repository       = "https://stakater.github.io/stakater-charts"
   chart            = "reloader"
-  version          = "1.2.0"
+  version          = var.reloader_version
   create_namespace = true
   wait             = true
 }
@@ -29,6 +35,7 @@ resource "helm_release" "longhorn" {
   namespace        = "longhorn-system"
   repository       = "https://charts.longhorn.io"
   chart            = "longhorn"
+  version          = var.longhorn_version
   create_namespace = true
   wait             = true
 }
@@ -38,7 +45,7 @@ resource "helm_release" "cnpg" {
   namespace  = "cnpg-system"
   repository = "https://cloudnative-pg.github.io/charts"
   chart      = "cloudnative-pg"
-  version    = "0.24.0"
+  version    = var.cnpg_version
 
   create_namespace = true
 
