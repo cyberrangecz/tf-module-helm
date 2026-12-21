@@ -95,12 +95,12 @@ variable "certs_version" {
 
 variable "head_version" {
   type        = string
-  description = "Version of head helm package (5.0.0 or newer; older charts ship a Keycloak CR that cannot start on Keycloak 26)"
-  default     = "6.0.0"
+  description = "Version of head helm package (7.0.0 or newer; older charts run their own Redis instead of the Valkey installed by this module)"
+  default     = "7.0.0"
 
   validation {
-    condition     = try(tonumber(regex("^v?([0-9]+)\\.", var.head_version)[0]), 0) >= 5
-    error_message = "head_version must be 5.0.0 or newer: older head charts configure Keycloak with hostname:v1, which the Keycloak 26 installed by this module rejects."
+    condition     = try(tonumber(regex("^v?([0-9]+)\\.", var.head_version)[0]), 0) >= 7
+    error_message = "head_version must be 7.0.0 or newer: older head charts run their own Redis instead of the Valkey installed by this module."
   }
 }
 
@@ -269,6 +269,18 @@ variable "users" {
   ))
   description = "Dictionary with users, that should be created in CyberRangeCZ Platform. For users from external OIDC providers, set password to empty string."
   sensitive   = true
+}
+
+variable "valkey_storage_class" {
+  type        = string
+  description = "Storage class of the Valkey data volume (empty uses the cluster's default storage class)"
+  default     = ""
+}
+
+variable "valkey_version" {
+  type        = string
+  description = "Version of the official Valkey helm chart"
+  default     = "1.1.1"
 }
 
 variable "value_files" {

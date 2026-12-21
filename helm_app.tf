@@ -224,6 +224,7 @@ resource "helm_release" "head" {
     helm_release.certs,
     helm_release.keycloak_operator,
     helm_release.keycloak_resource_operator,
-    helm_release.opensearch
+    helm_release.opensearch,
+    helm_release.valkey
   ]
 }

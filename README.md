@@ -29,6 +29,7 @@ No modules.
 | [helm_release.postgres](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [helm_release.reloader](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [helm_release.users](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
+| [helm_release.valkey](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [random_password.django_superadmin_password](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
 | [random_password.guacamole_admin_password](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
 | [random_password.guacamole_user_password](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
@@ -52,7 +53,7 @@ No modules.
 | <a name="input_git_config"></a> [git\_config](#input\_git\_config) | Git configuration | <pre>object({<br/>    providers            = map(string)<br/>    user                 = string<br/>    ansibleNetworkingUrl = string<br/>    ansibleNetworkingRev = string<br/>    topologyCacheMode    = optional(string, "AGGRESSIVE")<br/>    }<br/>  )</pre> | <pre>{<br/>  "ansibleNetworkingRev": "v2.3.0",<br/>  "ansibleNetworkingUrl": "https://github.com/cyberrangecz/ansible-stage-one.git",<br/>  "providers": {},<br/>  "user": "git"<br/>}</pre> | no |
 | <a name="input_grafana_client_secret"></a> [grafana\_client\_secret](#input\_grafana\_client\_secret) | Grafana OIDC client secret | `string` | `""` | no |
 | <a name="input_head_host"></a> [head\_host](#input\_head\_host) | FQDN/IP address of node/LB, where head services are running | `string` | n/a | yes |
-| <a name="input_head_version"></a> [head\_version](#input\_head\_version) | Version of head helm package (5.0.0 or newer; older charts ship a Keycloak CR that cannot start on Keycloak 26) | `string` | `"6.0.0"` | no |
+| <a name="input_head_version"></a> [head\_version](#input\_head\_version) | Version of head helm package (7.0.0 or newer; older charts run their own Redis instead of the Valkey installed by this module) | `string` | `"7.0.0"` | no |
 | <a name="input_helm_repository"></a> [helm\_repository](#input\_helm\_repository) | Repository with head helm packages | `string` | `"oci://ghcr.io/cyberrangecz/stable"` | no |
 | <a name="input_image_tags"></a> [image\_tags](#input\_image\_tags) | Image tag per head subchart, e.g. { training = "v3.1.0" }. A tag can be pinned to a build as "v3.1.1-dev@sha256:<digest>". Subcharts left out keep the tag from the head chart. | `map(string)` | `{}` | no |
 | <a name="input_keycloak_operator_version"></a> [keycloak\_operator\_version](#input\_keycloak\_operator\_version) | Version of the official (experimental) Keycloak operator helm chart; also sets the Keycloak server version | `string` | `"26.8.0"` | no |
@@ -71,6 +72,8 @@ No modules.
 | <a name="input_tls_private_key"></a> [tls\_private\_key](#input\_tls\_private\_key) | Base64 encoded tls private key. If not specified, it will be generated. | `string` | `""` | no |
 | <a name="input_tls_public_key"></a> [tls\_public\_key](#input\_tls\_public\_key) | Base64 encoded tls public key. If not specified, it will be generated | `string` | `""` | no |
 | <a name="input_users"></a> [users](#input\_users) | Dictionary with users, that should be created in CyberRangeCZ Platform. For users from external OIDC providers, set password to empty string. | <pre>map(<br/>    object({<br/>      iss              = string<br/>      email            = string<br/>      fullName         = string<br/>      givenName        = string<br/>      familyName       = string<br/>      admin            = bool<br/>      keycloakUsername = string<br/>      keycloakPassword = string<br/>      }<br/>  ))</pre> | n/a | yes |
+| <a name="input_valkey_storage_class"></a> [valkey\_storage\_class](#input\_valkey\_storage\_class) | Storage class of the Valkey data volume (empty uses the cluster's default storage class) | `string` | `""` | no |
+| <a name="input_valkey_version"></a> [valkey\_version](#input\_valkey\_version) | Version of the official Valkey helm chart | `string` | `"1.1.1"` | no |
 | <a name="input_value_files"></a> [value\_files](#input\_value\_files) | List of files containing Helm values | `list(string)` | <pre>[<br/>  "values.yaml"<br/>]</pre> | no |
 
 ## Outputs

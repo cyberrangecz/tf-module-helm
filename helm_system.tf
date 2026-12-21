@@ -60,6 +60,23 @@ resource "helm_release" "opensearch" {
   values = [file("${path.module}/values-opensearch.yaml")]
 }
 
+resource "helm_release" "valkey" {
+  name       = "valkey"
+  namespace  = "valkey"
+  repository = "https://valkey.io/valkey-helm/"
+  chart      = "valkey"
+  version    = var.valkey_version
+
+  create_namespace = true
+
+  values = [file("${path.module}/values-valkey.yaml")]
+
+  set = var.valkey_storage_class != "" ? [{
+    name  = "persistence.storageClass"
+    value = var.valkey_storage_class
+  }] : []
+}
+
 resource "helm_release" "postgres" {
   name       = "postgres"
   namespace  = "cnpg-system"
